@@ -7,3 +7,4 @@ Para hacerlo, se ejecuta el comando _cp_ seguido del nombre original del fichero
 cp _config.yml _config-github.yml
 ```
 Una vez realizada la copia del fichero, se modifica el primero para dejar la baseurl vacía y que la url apunte al bucket S3.
+
