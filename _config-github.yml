@@ -46,7 +46,6 @@ plugins:
 #
 exclude:
   - entrega1B/
-  - capturas-documentacion/
 #   - .sass-cache/
 #   - .jekyll-cache/
 #   - gemfiles/
