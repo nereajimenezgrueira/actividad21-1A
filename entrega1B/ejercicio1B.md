@@ -41,6 +41,27 @@ ls _site/index.html _site/404.html
 -------------------------
 El siguiente paso será crear y configurar el bucket en la consola de AWS.  
 Para hacerlo, accedo a la interfaz gráfica del laboratorio y busco S3. Creo un nuevo bucket y le pongo el nombre ejercicio1b. La región es us-east-1.  
+A dicho bucket le asigno el nombre **iaw-actividad21-1b-jimeneznerea**. Para los permisos, le desactivo el "Bloquear todo el acceso público".  
+
+Seguidamento, debo activar el alojamiento del sitio web estático. Para ello, me dirijo a las Propiedades del Bucket y después a _Alojamiento de sitios web estáticos". Lo habilito y le agrego los ficheros index.html y el html de error 404.html, que están almacenados en la carpeta _site.  
+
+La política del Bucket debe ser actualizada para que, al acceder a él, no aparezca un error 403 Forbidden. Esta política es la regla que permite el permiso de lectura para todas las personas que accedan a él.  
+La política queda de la siguiente manera:
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "LecturaPublica",
+    "Effect": "Allow",
+    "Principal": "*",
+    "Action": "s3:GetObject",
+    "Resource": "arn:aws:s3:::iaw-actividad21-1b-jimeneznerea/*"
+  }]
+}
+```
+
+Finalmente, accedo a la URL del Bucket que aparece al final del todo en Propiedades y compruebo que el sitio se ha desplegado correctamente.
+
 
 
 
